@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon " href="assets/beer.png">
+    <title>Hops & Harvest | Craft Beer Brewery & Taproom</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        amber: { 500: '#D97706', 600: '#B45309', 700: '#92400E' },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth transition for Side Drawer */
+        #mobile-drawer {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .drawer-open { transform: translateX(0%); }
+        .drawer-closed { transform: translateX(100%); }
+        [dir="rtl"] .drawer-closed { transform: translateX(-100%); }
+        
+        /* Custom Scrollbar for Brew vibe */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #1e293b; }
+        ::-webkit-scrollbar-thumb { background: #d97706; border-radius: 10px; }
+    </style>
+</head>
+
+<body class="bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+     <nav class="fixed w-full z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+            
+            <a href="index.html" class="flex items-center space-x-2 flex-shrink-0">
+                <i class="fas fa-beer-mug-empty text-amber-600 text-3xl"></i>
+                <span class="text-xl font-black tracking-tighter uppercase dark:text-white">Hops & Harvest</span>
+            </a>
+
+            <div class="hidden lg:flex items-center space-x-8">
+                <div class="flex space-x-6 font-semibold text-sm uppercase tracking-wider">
+                    <a href="index.html" class="nav-link transition-colors duration-300 hover:text-amber-600 dark:text-slate-300">Home 1</a>
+                    <a href="home2.html" class="nav-link transition-colors duration-300 hover:text-amber-600 dark:text-slate-300">Home 2</a>
+                    <a href="about.html" class="nav-link transition-colors duration-300 hover:text-amber-600 dark:text-slate-300">About Us</a>
+                    <a href="gallery.html" class="nav-link transition-colors duration-300 hover:text-amber-600 dark:text-slate-300">Gallery</a>
+                    <a href="service.html" class="nav-link transition-colors duration-300 hover:text-amber-600 dark:text-slate-300">Service</a>
+                    <a href="contact.html" class="nav-link transition-colors duration-300 hover:text-amber-600 dark:text-slate-300">Contact</a>
+                </div>
+                
+                <div class="flex items-center space-x-4 border-l pl-6 border-slate-300 dark:border-slate-700">
+                    <button id="theme-toggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center hover:ring-2 ring-amber-500 transition">
+                        <i id="theme-icon" class="fas fa-moon text-amber-600"></i>
+                    </button>
+                    <button id="dir-toggle" class="text-[10px] font-bold px-2 py-1 rounded bg-slate-900 dark:bg-white text-white dark:text-black">LTR/RTL</button>
+                    
+                    <a href="login.html" class="px-6 py-2.5 bg-amber-600 text-white text-xs font-black rounded-full hover:bg-amber-700 transition transform hover:scale-105 shadow-md">
+                        REGISTER
+                    </a>
+                </div>
+            </div>
+
+            <div class="lg:hidden flex items-center space-x-4">
+                <button id="theme-toggle-mobile" class="text-amber-600 p-2"><i class="fas fa-circle-half-stroke text-xl"></i></button>
+                <button id="open-drawer" class="text-2xl dark:text-white p-2 focus:outline-none"><i class="fas fa-bars-staggered"></i></button>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div id="drawer-overlay" class="fixed inset-0 bg-black/60 z-[60] hidden backdrop-blur-sm"></div>
+
+<div id="mobile-drawer" class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-900 z-[70] lg:hidden drawer-closed shadow-2xl flex flex-col transition-transform duration-300 ease-in-out">
+    <div class="p-6 flex justify-between items-center border-b border-slate-100 dark:border-slate-800">
+        <span class="font-black text-amber-600 uppercase tracking-widest">Navigation</span>
+        <button id="close-drawer" class="text-4xl text-slate-400 dark:text-white leading-none">&times;</button>
+    </div>
+    
+    <div class="flex-1 overflow-y-auto p-8 space-y-8">
+        <nav class="flex flex-col space-y-6 text-xl font-bold dark:text-white">
+            <a href="index.html" class="mobile-link flex items-center space-x-4 hover:text-amber-600"><i class="fas fa-house-chimney w-8"></i><span>Home 1</span></a>
+            <a href="home2.html" class="mobile-link flex items-center space-x-4 hover:text-amber-600"><i class="fas fa-star w-8"></i><span>Home 2</span></a>
+            <a href="about.html" class="mobile-link flex items-center space-x-4 hover:text-amber-600"><i class="fas fa-id-card w-8"></i><span>About Us</span></a>
+            <a href="gallery.html" class="mobile-link flex items-center space-x-4 hover:text-amber-600"><i class="fas fa-images w-8"></i><span>Gallery</span></a>
+            <a href="service.html" class="mobile-link flex items-center space-x-4 hover:text-amber-600"><i class="fas fa-bell w-8"></i><span>Service</span></a>
+            <a href="contact.html" class="mobile-link flex items-center space-x-4 hover:text-amber-600"><i class="fas fa-paper-plane w-8"></i><span>Contact</span></a>
+        </nav>
+        
+        <div class="pt-8 border-t border-slate-100 dark:border-slate-800">
+            <a href="login.html" class="block w-full py-4 bg-amber-600 text-white text-center font-black rounded-2xl shadow-xl mb-4">BECOME A MEMBER</a>
+            <button id="dir-toggle-mobile" class="w-full py-3 bg-slate-100 dark:bg-slate-800 dark:text-white rounded-xl font-bold text-xs uppercase tracking-tighter">Toggle LTR/RTL</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Desktop Active State: Amber underline */
+    .nav-active {
+        color: #D97706 !important; /* amber-600 */
+        font-weight: 800;
+        position: relative;
+    }
+    .nav-active::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background-color: #D97706;
+        border-radius: 2px;
+    }
+
+    /* Mobile/Tablet Active State: Side border and tint */
+    .mobile-active {
+        color: #D97706 !important;
+        background-color: rgba(217, 119, 6, 0.1); 
+        border-left: 4px solid #D97706;
+        padding-left: 1rem !important;
+        border-radius: 0 12px 12px 0;
+    }
+    
+    /* RTL adjustment for mobile active state */
+    [dir="rtl"] .mobile-active {
+        border-left: none;
+        border-right: 4px solid #D97706;
+        border-radius: 12px 0 0 12px;
+        padding-left: 0 !important;
+        padding-right: 1rem !important;
+    }
+</style>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // 1. Get current page filename (e.g., 'about.html')
+        // We use split and pop to get the last part of the URL path
+        const currentPath = window.location.pathname.split("/").pop() || "index.html";
+
+        // 2. Select all navigation links
+        const desktopLinks = document.querySelectorAll('.nav-link');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        // 3. Apply Active Class to Desktop
+        desktopLinks.forEach(link => {
+            // Get the filename from the href (handling absolute or relative paths)
+            const linkPath = link.getAttribute('href').split("/").pop();
+            if (currentPath === linkPath) {
+                link.classList.add('nav-active');
+            }
+        });
+
+        // 4. Apply Active Class to Mobile/Tablet Drawer
+        mobileLinks.forEach(link => {
+            const linkPath = link.getAttribute('href').split("/").pop();
+            if (currentPath === linkPath) {
+                link.classList.add('mobile-active');
+            }
+        });
+    });
+
+    // --- Keep your existing Toggle/Drawer/Theme logic below ---
+</script>
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-900">
+    
+    <div id="hero-bg" class="absolute inset-0 z-0 transition-transform duration-200 ease-out scale-110">
+        <img src="assets/heroindex" 
+             class="w-full h-full object-cover brightness-[0.4] dark:brightness-[0.25]" 
+             alt="Brewery Atmosphere">
+    </div>
+
+    <div class="absolute top-1/4 left-10 w-64 h-64 bg-amber-600/10 rounded-full blur-[120px] animate-pulse"></div>
+    <div class="absolute bottom-1/4 right-10 w-96 h-96 bg-amber-600/10 rounded-full blur-[150px] animate-pulse delay-700"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-6 text-center">
+        <div class="space-y-6">
+            <div class="inline-flex items-center space-x-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full text-white mb-4 animate-bounce">
+                <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em]">Now Pouring: Seasonal Honey Ale</span>
+            </div>
+
+            <h1 class="text-6xl md:text-9xl font-black text-white uppercase tracking-tighter leading-none">
+                Honest Beer. <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-amber-700">
+                    Honest People.
+                </span>
+            </h1>
+
+            <p class="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto font-medium leading-relaxed mb-10">
+                A community-driven craft brewery in the heart of the city. 
+                Experience the art of fermentation in every glass.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+                <a href="#brew" class="group relative px-10 py-5 bg-amber-600 text-white font-black rounded-2xl shadow-2xl hover:bg-amber-700 transition-all overflow-hidden transform hover:scale-105 active:scale-95">
+                    <span class="relative z-10 uppercase tracking-widest text-sm">Explore Our Taps</span>
+                    <div class="absolute inset-0 bg-white/20 -translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
+                </a>
+                
+                <a href="#tour" class="px-10 py-5 bg-white/5 backdrop-blur-md border border-white/20 text-white font-black rounded-2xl hover:bg-white hover:text-slate-900 transition-all text-sm uppercase tracking-widest">
+                    Book a Tour
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center space-y-2 opacity-50 hover:opacity-100 transition-opacity">
+        <span class="text-[10px] text-white font-black uppercase tracking-widest">Scroll Down</span>
+        <div class="w-1 h-12 bg-gradient-to-b from-amber-600 to-transparent rounded-full"></div>
+    </div>
+</section>
+
+<script>
+    // Parallax Mouse Movement Effect
+    const heroSection = document.getElementById('home');
+    const heroBg = document.getElementById('hero-bg');
+
+    heroSection.addEventListener('mousemove', (e) => {
+        const { clientX, clientY } = e;
+        const { innerWidth, innerHeight } = window;
+
+        // Calculate movement (sensitivity 0.02)
+        const moveX = (clientX - innerWidth / 2) * 0.02;
+        const moveY = (clientY - innerHeight / 2) * 0.02;
+
+        // Apply transform
+        heroBg.style.transform = `scale(1.1) translate(${-moveX}px, ${-moveY}px)`;
+    });
+</script>
+<section id="brew" class="py-24 px-6 bg-white dark:bg-slate-950 transition-colors duration-500 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="text-center mb-20 space-y-4">
+            <h2 class="text-5xl md:text-7xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">
+                Crafted with <span class="text-amber-600">Soul</span>
+            </h2>
+            <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto text-lg md:text-xl font-medium">
+                From local malts to our custom-engineered tanks, every drop tells a story of precision and passion.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-32">
+            
+            <div class="group relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-900 shadow-2xl">
+                <img src="assets/g2" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110" alt="IPA">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-8 left-8 right-8">
+                    <span class="text-amber-500 text-xs font-black uppercase tracking-[0.3em] mb-2 block">Signature Series</span>
+                    <h3 class="text-3xl font-black text-white uppercase mb-2">Citra-Coast IPA</h3>
+                    <div class="flex items-center gap-4 text-slate-300 text-sm font-bold mb-4">
+                        <span>ABV 6.5%</span>
+                        <span class="w-1 h-1 bg-amber-600 rounded-full"></span>
+                        <span>IBU 55</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        Bursting with notes of pink grapefruit, passionfruit, and a crisp resinous finish.
+                    </p>
+                </div>
+            </div>
+
+            <div class="group relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-900 shadow-2xl lg:translate-y-12">
+                <img src="assets/g3" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110" alt="Stout">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-8 left-8 right-8">
+                    <span class="text-amber-500 text-xs font-black uppercase tracking-[0.3em] mb-2 block">Limited Release</span>
+                    <h3 class="text-3xl font-black text-white uppercase mb-2">Midnight Malt Stout</h3>
+                    <div class="flex items-center gap-4 text-slate-300 text-sm font-bold mb-4">
+                        <span>ABV 8.2%</span>
+                        <span class="w-1 h-1 bg-amber-600 rounded-full"></span>
+                        <span>IBU 40</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        Deep, velvety layers of dark chocolate, espresso, and roasted local barley.
+                    </p>
+                </div>
+            </div>
+
+            <div class="group relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-900 shadow-2xl">
+                <img src="assets/beer3" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110" alt="Lager">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-8 left-8 right-8">
+                    <span class="text-amber-500 text-xs font-black uppercase tracking-[0.3em] mb-2 block">The Classic</span>
+                    <h3 class="text-3xl font-black text-white uppercase mb-2">Harvest Golden Lager</h3>
+                    <div class="flex items-center gap-4 text-slate-300 text-sm font-bold mb-4">
+                        <span>ABV 4.8%</span>
+                        <span class="w-1 h-1 bg-amber-600 rounded-full"></span>
+                        <span>IBU 18</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        Incredibly clean, crisp, and refreshing with a subtle honey-malt sweetness.
+                    </p>
+                </div>
+            </div>
+            <div class="group relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-900 shadow-2xl">
+                <img src="assets/b2" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110" alt="Stout">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-8 left-8 right-8">
+                    <span class="text-amber-500 text-xs font-black uppercase tracking-[0.3em] mb-2 block">The Dark</span>
+                    <h3 class="text-3xl font-black text-white uppercase mb-2">Midnight Onyx Stout</h3>
+                    <div class="flex items-center gap-4 text-slate-300 text-sm font-bold mb-4">
+                        <span>ABV 7.2%</span>
+                        <span class="w-1 h-1 bg-amber-600 rounded-full"></span>
+                        <span>IBU 30</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        Deep notes of roasted coffee and dark chocolate. Velvety smooth with a rich, creamy head.
+                    </p>
+                </div>
+            </div>
+              <div class="group relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-900 shadow-2xl">
+                <img src="assets/g2" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110" alt="IPA">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-8 left-8 right-8">
+                    <span class="text-amber-500 text-xs font-black uppercase tracking-[0.3em] mb-2 block">Signature Series</span>
+                    <h3 class="text-3xl font-black text-white uppercase mb-2">Citra-Coast IPA</h3>
+                    <div class="flex items-center gap-4 text-slate-300 text-sm font-bold mb-4">
+                        <span>ABV 6.5%</span>
+                        <span class="w-1 h-1 bg-amber-600 rounded-full"></span>
+                        <span>IBU 55</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        Bursting with notes of pink grapefruit, passionfruit, and a crisp resinous finish.
+                    </p>
+                </div>
+            </div>
+
+            <div class="group relative aspect-[4/5] rounded-[3rem] overflow-hidden bg-slate-900 shadow-2xl lg:translate-y-12">
+                <img src="assets/b3" 
+                     class="absolute inset-0 w-full h-full object-cover opacity-60 transition-transform duration-700 group-hover:scale-110" alt="Stout">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                
+                <div class="absolute bottom-8 left-8 right-8">
+                    <span class="text-amber-500 text-xs font-black uppercase tracking-[0.3em] mb-2 block">Limited Release</span>
+                    <h3 class="text-3xl font-black text-white uppercase mb-2">Midnight Malt Stout</h3>
+                    <div class="flex items-center gap-4 text-slate-300 text-sm font-bold mb-4">
+                        <span>ABV 8.2%</span>
+                        <span class="w-1 h-1 bg-amber-600 rounded-full"></span>
+                        <span>IBU 40</span>
+                    </div>
+                    <p class="text-slate-400 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 transform translate-y-4 group-hover:translate-y-0">
+                        Deep, velvety layers of dark chocolate, espresso, and roasted local barley.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative bg-slate-50 dark:bg-slate-900 rounded-[4rem] p-10 md:p-20 border border-slate-200 dark:border-slate-800">
+            <h4 class="text-3xl font-black uppercase mb-12 text-center text-slate-900 dark:text-white tracking-widest">The Process</h4>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
+                <div class="hidden lg:block absolute top-10 left-0 w-full h-px bg-slate-200 dark:bg-slate-800 -z-10"></div>
+
+                <div class="flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-xl flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-amber-600 transition-all duration-500">
+                        <i class="fas fa-seedling text-3xl text-amber-600"></i>
+                    </div>
+                    <h5 class="font-black uppercase text-sm mb-2 text-slate-900 dark:text-white">The Grain</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">Sourced from 3rd generation local family farms.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-xl flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-amber-600 transition-all duration-500">
+                        <i class="fas fa-fire-burner text-3xl text-amber-600"></i>
+                    </div>
+                    <h5 class="font-black uppercase text-sm mb-2 text-slate-900 dark:text-white">The Boil</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">Precision heating in our custom copper kettles.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-xl flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-amber-600 transition-all duration-500">
+                        <i class="fas fa-temperature-arrow-down text-3xl text-amber-600"></i>
+                    </div>
+                    <h5 class="font-black uppercase text-sm mb-2 text-slate-900 dark:text-white">Fermentation</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">Aged for 21 days in temperature-controlled tanks.</p>
+                </div>
+
+                <div class="flex flex-col items-center text-center group">
+                    <div class="w-20 h-20 bg-white dark:bg-slate-800 rounded-2xl shadow-xl flex items-center justify-center mb-6 border-2 border-transparent group-hover:border-amber-600 transition-all duration-500">
+                        <i class="fas fa-wine-glass text-3xl text-amber-600"></i>
+                    </div>
+                    <h5 class="font-black uppercase text-sm mb-2 text-slate-900 dark:text-white">The Pour</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">Served directly from the bright tank to your glass.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="pour" class="py-24 px-6 bg-slate-50 dark:bg-slate-950 transition-colors duration-500">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-8">
+            <div class="max-w-2xl">
+                <h2 class="text-5xl md:text-7xl font-black text-slate-900 dark:text-white uppercase tracking-tighter leading-none mb-6">
+                    Take a <span class="text-amber-600">Seat.</span>
+                </h2>
+                <p class="text-lg md:text-xl text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+                    High ceilings, warm wood, and 24 rotating taps. Whether you're here for a quick flight or a long night, we’ve saved you a spot.
+                </p>
+            </div>
+            
+            <div class="bg-white dark:bg-slate-900 px-6 py-4 rounded-3xl shadow-xl border border-slate-200 dark:border-slate-800 flex items-center gap-4">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                <div class="text-left">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Current Vibe</p>
+                    <p class="text-sm font-bold dark:text-white uppercase">Golden Hour Jazz</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-20">
+            <div class="md:col-span-7 aspect-[4/3] rounded-[3rem] overflow-hidden relative group">
+                <img src="assets/main hall" 
+                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Taproom Seating">
+                <div class="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
+            </div>
+            
+            <div class="md:col-span-5 flex flex-col gap-4">
+                <div class="h-1/2 aspect-video md:aspect-auto rounded-[3rem] overflow-hidden group">
+                    <img src="assets/int1" 
+                         class="w-full h-full object-cover group-hover:rotate-1 transition-transform duration-500" alt="The Bar">
+                </div>
+                <div class="h-1/2 aspect-video md:aspect-auto rounded-[3rem] overflow-hidden relative group">
+                    <img src="assets/int2" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Details">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md px-6 py-2 rounded-full text-xs font-black uppercase tracking-widest shadow-2xl">
+                            24 Taps on Rotation
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-slate-900 rounded-[4rem] p-8 md:p-16 text-white shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-amber-600 to-transparent"></div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <h3 class="text-3xl font-black uppercase tracking-tight italic">On Tap <span class="text-amber-600">Today</span></h3>
+                <div class="flex gap-2">
+                    <span class="px-4 py-1 rounded-full border border-white/20 text-[10px] font-bold uppercase">Vegan Friendly</span>
+                    <span class="px-4 py-1 rounded-full border border-white/20 text-[10px] font-bold uppercase">Gluten Free Avail.</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-16 gap-y-8">
+                <div class="flex items-center justify-between group cursor-pointer py-4 border-b border-white/10 hover:border-amber-600 transition-colors">
+                    <div class="flex items-center gap-6">
+                        <span class="text-2xl font-black text-amber-600 group-hover:scale-125 transition-transform">01</span>
+                        <div>
+                            <h4 class="text-xl font-bold uppercase group-hover:text-amber-500 transition-colors">Neon Forest IPA</h4>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">Hazy & Tropical • 6.8%</p>
+                        </div>
+                    </div>
+                    <span class="text-xl font-black italic">$7</span>
+                </div>
+
+                <div class="flex items-center justify-between group cursor-pointer py-4 border-b border-white/10 hover:border-amber-600 transition-colors">
+                    <div class="flex items-center gap-6">
+                        <span class="text-2xl font-black text-amber-600 group-hover:scale-125 transition-transform">02</span>
+                        <div>
+                            <h4 class="text-xl font-bold uppercase group-hover:text-amber-500 transition-colors">Rustic Pilsner</h4>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">Crisp & Floral • 4.2%</p>
+                        </div>
+                    </div>
+                    <span class="text-xl font-black italic">$6</span>
+                </div>
+
+                <div class="flex items-center justify-between group cursor-pointer py-4 border-b border-white/10 hover:border-amber-600 transition-colors">
+                    <div class="flex items-center gap-6">
+                        <span class="text-2xl font-black text-amber-600 group-hover:scale-125 transition-transform">03</span>
+                        <div>
+                            <h4 class="text-xl font-bold uppercase group-hover:text-amber-500 transition-colors">Velvet Anchor Stout</h4>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">Coffee & Cream • 7.5%</p>
+                        </div>
+                    </div>
+                    <span class="text-xl font-black italic">$8</span>
+                </div>
+
+                <div class="flex items-center justify-between group cursor-pointer py-4 border-b border-white/10 hover:border-amber-600 transition-colors">
+                    <div class="flex items-center gap-6">
+                        <span class="text-2xl font-black text-amber-600 group-hover:scale-125 transition-transform">04</span>
+                        <div>
+                            <h4 class="text-xl font-bold uppercase group-hover:text-amber-500 transition-colors">Amber Sunset</h4>
+                            <p class="text-xs text-slate-400 uppercase tracking-widest">Malty & Smooth • 5.4%</p>
+                        </div>
+                    </div>
+                    <span class="text-xl font-black italic">$7</span>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center">
+                <a href="#" class="text-xs font-black uppercase tracking-[0.4em] text-slate-500 hover:text-white transition-colors underline underline-offset-8">
+                    View full rotating menu
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- <section id="taste" class="py-24 px-6 bg-white dark:bg-slate-950 transition-colors duration-500">
+    <div class="max-w-7xl mx-auto">
+        
+        <div class="text-center mb-20">
+            <h2 class="text-5xl md:text-7xl font-black text-slate-900 dark:text-white uppercase tracking-tighter mb-4">
+                The <span class="text-amber-600">Flight</span> Deck
+            </h2>
+            <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto text-lg font-medium">
+                Can't decide on just one? Build a custom flight or choose one of our curated tasting journeys.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+            
+            <div class="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] p-8 border border-slate-200 dark:border-slate-800 hover:border-amber-600 transition-all duration-500 shadow-xl">
+                <div class="relative h-48 mb-8 rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1571767490585-649065604118?auto=format&fit=crop&w=800" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Light Flight">
+                    <div class="absolute inset-0 bg-amber-600/20 mix-blend-multiply"></div>
+                </div>
+                
+                <h3 class="text-2xl font-black text-slate-900 dark:text-white uppercase mb-2">The Sunseeker</h3>
+                <p class="text-amber-600 font-bold text-sm uppercase tracking-widest mb-6">Light & Refreshing • $14</p>
+                
+                <ul class="space-y-4 text-sm font-medium text-slate-600 dark:text-slate-400 mb-8">
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Golden Honey Ale</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Crisp Mountain Pilsner</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Summer Witbier</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Blood Orange Gose</li>
+                </ul>
+                
+                <button class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black rounded-2xl hover:bg-amber-600 dark:hover:bg-amber-600 hover:text-white transition-all">
+                    ORDER FLIGHT
+                </button>
+            </div>
+
+            <div class="lg:col-span-1 bg-slate-900 dark:bg-amber-600 rounded-[3rem] p-10 text-white shadow-2xl transform lg:-translate-y-8 relative overflow-hidden group">
+                <div class="relative z-10">
+                    <h3 class="text-3xl font-black uppercase mb-6 leading-none">The Master <br>Sampler</h3>
+                    <p class="text-slate-300 dark:text-amber-100 mb-8 font-medium">Our brewer's choice. 6 pours including one secret pilot batch from our laboratory.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20">
+                            <h4 class="font-black uppercase text-xs tracking-widest text-amber-500 mb-2">Pro Tip:</h4>
+                            <p class="text-sm italic">"Start from the lightest ale and work your way to the stouts to keep your palate sharp."</p>
+                        </div>
+                        <div class="text-5xl font-black">$22</div>
+                    </div>
+                    
+                    <button class="mt-8 w-full py-5 bg-white text-slate-900 font-black rounded-2xl hover:scale-105 transition-transform shadow-xl">
+                        BOOK TASTING SESSION
+                    </button>
+                </div>
+                <i class="fas fa-droplet absolute -bottom-10 -right-10 text-[15rem] text-white/5 rotate-12"></i>
+            </div>
+
+            <div class="group bg-slate-50 dark:bg-slate-900 rounded-[3rem] p-8 border border-slate-200 dark:border-slate-800 hover:border-amber-600 transition-all duration-500 shadow-xl">
+                <div class="relative h-48 mb-8 rounded-2xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1559526323-cb2f2fe2591b?auto=format&fit=crop&w=800" 
+                         class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Dark Flight">
+                    <div class="absolute inset-0 bg-slate-900/40 mix-blend-multiply"></div>
+                </div>
+                
+                <h3 class="text-2xl font-black text-slate-900 dark:text-white uppercase mb-2">The Dark Side</h3>
+                <p class="text-amber-600 font-bold text-sm uppercase tracking-widest mb-6">Rich & Roasty • $16</p>
+                
+                <ul class="space-y-4 text-sm font-medium text-slate-600 dark:text-slate-400 mb-8">
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Chocolate Rye Stout</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Smoked Porter</li>
+                    <li class="fas fa-circle text-[8px] text-amber-500 flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Bourbon Barrel Aged Ale</li>
+                    <li class="flex items-center gap-3"><i class="fas fa-circle text-[8px] text-amber-500"></i> Coffee Nitro Milk Stout</li>
+                </ul>
+                
+                <button class="w-full py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black rounded-2xl hover:bg-amber-600 dark:hover:bg-amber-600 hover:text-white transition-all">
+                    ORDER FLIGHT
+                </button>
+            </div>
+
+        </div>
+
+        <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+            <div class="text-center p-6 border-r border-slate-100 dark:border-slate-800 last:border-0 group">
+                <i class="fas fa-nose-scroll text-2xl text-amber-600 mb-4 transition-transform group-hover:scale-125"></i>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Aroma</h5>
+                <p class="text-sm font-bold dark:text-white">Floral & Pine</p>
+            </div>
+            <div class="text-center p-6 border-r border-slate-100 dark:border-slate-800 last:border-0 group">
+                <i class="fas fa-eye text-2xl text-amber-600 mb-4 transition-transform group-hover:scale-125"></i>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Color</h5>
+                <p class="text-sm font-bold dark:text-white">Deep Amber</p>
+            </div>
+            <div class="text-center p-6 border-r border-slate-100 dark:border-slate-800 last:border-0 group">
+                <i class="fas fa-tongue text-2xl text-amber-600 mb-4 transition-transform group-hover:scale-125"></i>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Palate</h5>
+                <p class="text-sm font-bold dark:text-white">Malty & Toasted</p>
+            </div>
+            <div class="text-center p-6 border-r border-slate-100 dark:border-slate-800 last:border-0 group">
+                <i class="fas fa-wind text-2xl text-amber-600 mb-4 transition-transform group-hover:scale-125"></i>
+                <h5 class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-1">Finish</h5>
+                <p class="text-sm font-bold dark:text-white">Dry & Crisp</p>
+            </div>
+        </div>
+    </div>
+</section> -->
+<section id="experiences" class="py-24 px-6 bg-slate-50 dark:bg-slate-950 transition-colors duration-500">
+    <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            
+            <div class="group relative p-8 md:p-12 bg-white dark:bg-slate-900 rounded-[3rem] shadow-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                <div class="relative z-10">
+                    <span class="text-amber-600 font-black uppercase tracking-widest text-xs">Join the Party</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white uppercase mt-4 mb-6">Live & <span class="italic">Private</span></h2>
+                    
+                    <div class="space-y-6 mb-10">
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 group-hover:bg-amber-600/10 transition-colors">
+                            <div class="text-center border-r border-slate-200 dark:border-slate-700 pr-4">
+                                <p class="text-[10px] font-black uppercase text-slate-400">Mar</p>
+                                <p class="text-xl font-black dark:text-white">24</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sm dark:text-white">Acoustic Fridays: The Hop-Tones</h4>
+                                <p class="text-xs text-slate-500">Live Music • 7:00 PM</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed">
+                            Planning your own bash? From weddings to corporate buyouts, our industrial-chic space is ready for you.
+                        </p>
+                    </div>
+                    
+                    <button class="px-10 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black rounded-2xl hover:bg-amber-600 dark:hover:bg-amber-600 hover:text-white transition-all transform hover:scale-105 active:scale-95 shadow-xl">
+                        BOOK EVENT
+                    </button>
+                </div>
+            </div>
+
+            <div class="group relative p-8 md:p-12 rounded-[3rem] overflow-hidden flex flex-col justify-end min-h-[500px] shadow-2xl">
+                <img src="assets/serimg1" 
+                     class="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="Brewery Tour">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+                
+                <div class="relative z-10">
+                    <h2 class="text-4xl md:text-5xl font-black text-white uppercase mb-4">The Master <br>Tour</h2>
+                    <p class="text-slate-300 mb-8 max-w-sm">Get behind the steel. A 60-minute deep dive into our fermentation process with the Brewmaster.</p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <span class="px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-[10px] font-bold text-white uppercase border border-white/20">Sat & Sun</span>
+                        <span class="px-4 py-2 bg-white/10 backdrop-blur-md rounded-full text-[10px] font-bold text-white uppercase border border-white/20">Groups of 5+</span>
+                    </div>
+                    
+                    <a href="contact.html" class="inline-flex items-center gap-3 font-black text-amber-500 uppercase tracking-widest hover:gap-5 transition-all">
+                        Schedule a Tour <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="shop" class="py-24 px-6 bg-white dark:bg-slate-950 transition-colors duration-500">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-16 gap-6 text-center md:text-left">
+            <h2 class="text-5xl md:text-6xl font-black text-slate-900 dark:text-white uppercase tracking-tighter">
+                The <span class="text-amber-600">Goods</span>
+            </h2>
+            <p class="text-slate-500 font-bold uppercase tracking-widest text-xs border-b-2 border-amber-600 pb-2">
+                Worldwide Shipping Available
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+            
+            <div class="group flex flex-col items-center text-center lg:items-start lg:text-left">
+                <div class="relative aspect-square w-full rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 overflow-hidden mb-6">
+                    <img src="assets/beer1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <button class="absolute bottom-6 right-6 w-14 h-14 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-amber-600 hover:text-white">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center lg:flex-row lg:justify-between lg:items-start w-full gap-2 lg:gap-0">
+                    <div>
+                        <h4 class="font-black uppercase text-slate-900 dark:text-white">Insulated Growler</h4>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Barware</p>
+                    </div>
+                    <span class="text-amber-600 font-black">$45.00</span>
+                </div>
+            </div>
+
+            <div class="group flex flex-col items-center text-center lg:items-start lg:text-left">
+                <div class="relative aspect-square w-full rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 overflow-hidden mb-6">
+                    <img src="assets/4pack" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <button class="absolute bottom-6 right-6 w-14 h-14 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-amber-600 hover:text-white">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center lg:flex-row lg:justify-between lg:items-start w-full gap-2 lg:gap-0">
+                    <div>
+                        <h4 class="font-black uppercase text-slate-900 dark:text-white">Signature 4-Pack</h4>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Brews</p>
+                    </div>
+                    <span class="text-amber-600 font-black">$18.50</span>
+                </div>
+            </div>
+
+            <div class="group flex flex-col items-center text-center lg:items-start lg:text-left">
+                <div class="relative aspect-square w-full rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 overflow-hidden mb-6">
+                    <img src="assets/b1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    <button class="absolute bottom-6 right-6 w-14 h-14 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-amber-600 hover:text-white">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col items-center lg:flex-row lg:justify-between lg:items-start w-full gap-2 lg:gap-0">
+                    <div>
+                        <h4 class="font-black uppercase text-slate-900 dark:text-white">Heritage Tee</h4>
+                        <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Apparel</p>
+                    </div>
+                    <span class="text-amber-600 font-black">$32.00</span>
+                </div>
+            </div>
+            <div class="group flex flex-col items-center text-center lg:items-start lg:text-left">
+    <div class="relative aspect-square w-full rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 overflow-hidden mb-6">
+        <img src="assets/b2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Leather Coasters">
+        <button class="absolute bottom-6 right-6 w-14 h-14 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-amber-600 hover:text-white">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+    <div class="flex flex-col items-center lg:flex-row lg:justify-between lg:items-start w-full gap-2 lg:gap-0">
+        <div>
+            <h4 class="font-black uppercase text-slate-900 dark:text-white">Leather Coaster Set</h4>
+            <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Home Goods</p>
+        </div>
+        <span class="text-amber-600 font-black">$24.00</span>
+    </div>
+</div>
+
+<div class="group flex flex-col items-center text-center lg:items-start lg:text-left">
+    <div class="relative aspect-square w-full rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 overflow-hidden mb-6">
+        <img src="assets/hotbeer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Craft Beer Glass">
+        <button class="absolute bottom-6 right-6 w-14 h-14 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-amber-600 hover:text-white">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+    <div class="flex flex-col items-center lg:flex-row lg:justify-between lg:items-start w-full gap-2 lg:gap-0">
+        <div>
+            <h4 class="font-black uppercase text-slate-900 dark:text-white">Signature Teku Glass</h4>
+            <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Glassware</p>
+        </div>
+        <span class="text-amber-600 font-black">$12.00</span>
+    </div>
+</div>
+
+<div class="group flex flex-col items-center text-center lg:items-start lg:text-left">
+    <div class="relative aspect-square w-full rounded-[2.5rem] bg-slate-100 dark:bg-slate-900 overflow-hidden mb-6">
+        <img src="assets/b3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Brewery Hoodie">
+        <button class="absolute bottom-6 right-6 w-14 h-14 bg-white text-slate-900 rounded-full flex items-center justify-center shadow-2xl opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 hover:bg-amber-600 hover:text-white">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+    <div class="flex flex-col items-center lg:flex-row lg:justify-between lg:items-start w-full gap-2 lg:gap-0">
+        <div>
+            <h4 class="font-black uppercase text-slate-900 dark:text-white">Barrel-Aged Hoodie</h4>
+            <p class="text-xs text-slate-500 font-bold uppercase tracking-widest">Apparel</p>
+        </div>
+        <span class="text-amber-600 font-black">$55.00</span>
+    </div>
+</div>
+        </div>
+        
+        <div class="mt-16 text-center">
+            <button class="px-12 py-5 border-2 border-slate-900 dark:border-white text-slate-900 dark:text-white font-black rounded-2xl hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition-all uppercase text-xs tracking-widest">
+                Browse Full Shop
+            </button>
+        </div>
+    </div>
+</section>
+<section class="relative py-24 px-6 overflow-hidden">
+     <div class="mt-24 relative rounded-[4rem] overflow-hidden">
+            <div class="absolute inset-0">
+                <img src="assets/indexcta" class="w-full h-full object-cover brightness-[0.4]" alt="Taproom CTA">
+            </div>
+            <div class="relative z-10 py-20 px-6 text-center text-white">
+                <h2 class="text-4xl md:text-6xl font-black uppercase mb-6 drop-shadow-lg">Ready to taste the <br><span class="text-amber-500">Difference?</span></h2>
+                <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light drop-shadow-sm">Visit our taproom today or order your favorite brew online. First pour is on us for new members.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="contact.html" class="px-12 py-5 bg-amber-600 hover:bg-amber-700 text-white font-black rounded-2xl transition-all shadow-2xl hover:scale-105 text-center">
+                        VISIT US NOW
+                    </button>
+                    <a href="comingsoon.html" class="px-12 py-5 bg-white/10 backdrop-blur-md border border-white/30 text-white font-black rounded-2xl hover:bg-white/20 transition-all text-center">
+                        BROWSE SHOP
+                    </a>
+                </div>
+            </div>
+        </div>
+</section>
+
+
+
+ <footer class="bg-slate-950 text-slate-400 py-16 px-6 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+        <div class="col-span-1 md:col-span-1">
+          
+               <div class="flex flex-col items-center lg:items-start text-center lg:text-left max-w-sm mx-auto lg:mx-0">
+    <a href="index.html" class="flex items-center gap-3 mb-6 group">
+        <i class="fas fa-beer-mug-empty text-amber-600 text-3xl group-hover:rotate-12 transition-transform duration-300"></i>
+        <span class="text-xl font-black tracking-tighter uppercase dark:text-white">
+            Hops & Harvest
+        </span>
+    </a>
+
+    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
+        The original craft brewery in the heart of the city. Founded in 2024 with a mission to serve honest beer to honest people.
+    </p>
+
+    <div class="flex gap-4">
+        </div>
+</div>
+            <div class="mb-8">
+                <p class="text-xs font-black uppercase tracking-widest text-amber-500 mb-3">Join the Gazette</p>
+                <form class="flex group">
+                    <input type="email" placeholder="Your email" class="w-full bg-slate-900 border border-slate-800 rounded-l-xl px-4 py-2 text-sm focus:outline-none focus:border-amber-600 transition-colors">
+                    <button class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-r-xl transition-all">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+
+            <div class="flex space-x-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-amber-600 transition-all hover:-translate-y-1 hover:text-white">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-amber-600 transition-all hover:-translate-y-1 hover:text-white">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-amber-600 transition-all hover:-translate-y-1 hover:text-white">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#newsletter" class="w-10 h-10 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center hover:bg-amber-600 transition-all hover:-translate-y-1 hover:text-white">
+                    <i class="fas fa-envelope-open-text"></i>
+                </a>
+            </div>
+        </div>
+
+        <div>
+            <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Quick Links</h4>
+            <ul class="space-y-4 text-sm font-medium">
+                <li><a href="index.html" class="hover:text-amber-500 transition-colors">Home 1</a></li>
+                <li><a href="about.html" class="hover:text-amber-500 transition-colors">About Us</a></li>
+                <li><a href="gallery.html" class="hover:text-amber-500 transition-colors">Gallery</a></li>
+                <li><a href="service.html" class="hover:text-amber-500 transition-colors">Our Services</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Support</h4>
+            <ul class="space-y-4 text-sm font-medium">
+                <li><a href="404.html" class="hover:text-amber-500 transition-colors">404 Error Page</a></li>
+                <li><a href="comingsoon.html" class="hover:text-amber-500 transition-colors">Coming Soon</a></li>
+                <li><a href="contact.html" class="hover:text-amber-500 transition-colors">Contact Us</a></li>
+                <li><a href="home2.html" class="hover:text-amber-500 transition-colors">Home2</a></li>
+            </ul>
+        </div>
+
+        <div>
+            <h4 class="text-white font-bold mb-6 uppercase text-sm tracking-widest">Taproom Hours</h4>
+            <div class="text-sm space-y-3">
+                <p class="flex justify-between border-b border-slate-900 pb-2"><span>Mon - Thu:</span> <span class="text-white">4pm - 10pm</span></p>
+                <p class="flex justify-between border-b border-slate-900 pb-2"><span>Fri - Sat:</span> <span class="text-white">12pm - 12am</span></p>
+                <p class="flex justify-between"><span>Sunday:</span> <span class="text-white">12pm - 8pm</span></p>
+                <div class="pt-6 group cursor-pointer">
+                    <p class="text-amber-500 italic flex items-center group-hover:text-amber-400 transition-colors">
+                        <i class="fas fa-location-dot mr-3 animate-bounce"></i> 
+                        123 Malt Street, Brew City
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-16 pt-8 border-t border-slate-900 text-center">
+        <p class="text-[10px] tracking-[0.3em] uppercase font-bold text-slate-500">
+            &copy; 2026 Hops & Harvest Brewing Co. <span class="mx-2">|</span> Brewed with Passion
+        </p>
+    </div>
+</footer>
+
+<script>
+    const html = document.documentElement;
+    const mobileDrawer = document.getElementById('mobile-drawer');
+    const drawerOverlay = document.getElementById('drawer-overlay');
+    const themeIcon = document.getElementById('theme-icon');
+
+    // --- 1. PERSISTENCE INITIALIZATION (Run on Load) ---
+    document.addEventListener("DOMContentLoaded", () => {
+        // Init Theme from LocalStorage
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+            if(themeIcon) themeIcon.classList.replace('fa-moon', 'fa-sun');
+        } else {
+            html.classList.remove('dark');
+            if(themeIcon) themeIcon.classList.replace('fa-sun', 'fa-moon');
+        }
+
+        // Init Direction from LocalStorage
+        const savedDir = localStorage.getItem('site-direction') || 'ltr';
+        html.setAttribute('dir', savedDir);
+        applyDrawerSide(savedDir);
+
+        // Init Active State Logic
+        // This regex removes leading slashes and handles index.html defaults
+        const currentFileName = window.location.pathname.split("/").pop().replace(/^\//, "") || "index.html";
+        const allLinks = document.querySelectorAll('.nav-link, .mobile-link');
+
+        allLinks.forEach(link => {
+            const linkHref = link.getAttribute('href').replace(/^\//, "");
+            if (linkHref === currentFileName) {
+                if (link.classList.contains('nav-link')) {
+                    link.classList.add('nav-active');
+                } else {
+                    link.classList.add('mobile-active');
+                }
+            }
+        });
+    });
+
+    // Helper to position drawer based on direction
+    function applyDrawerSide(direction) {
+        if (!mobileDrawer) return;
+        if (direction === 'rtl') {
+            mobileDrawer.style.right = 'auto';
+            mobileDrawer.style.left = '0';
+        } else {
+            mobileDrawer.style.right = '0';
+            mobileDrawer.style.left = 'auto';
+        }
+    }
+
+    // --- 2. DRAWER & OVERLAY LOGIC ---
+    function toggleDrawer() {
+        if (!mobileDrawer) return;
+        mobileDrawer.classList.toggle('drawer-closed');
+        mobileDrawer.classList.toggle('drawer-open');
+        drawerOverlay.classList.toggle('hidden');
+        document.body.classList.toggle('overflow-hidden');
+    }
+
+    [document.getElementById('open-drawer'), document.getElementById('close-drawer'), drawerOverlay].forEach(el => {
+        if(el) el.addEventListener('click', toggleDrawer);
+    });
+
+    // --- 3. THEME TOGGLE WITH STORAGE ---
+    const themeBtns = document.querySelectorAll('#theme-toggle, #theme-toggle-mobile');
+    themeBtns.forEach(btn => {
+        btn.onclick = () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            
+            // Update icon if it exists
+            if(themeIcon) {
+                if(isDark) themeIcon.classList.replace('fa-moon', 'fa-sun');
+                else themeIcon.classList.replace('fa-sun', 'fa-moon');
+            }
+        };
+    });
+
+    // --- 4. DIRECTION TOGGLE WITH STORAGE ---
+    const dirBtns = document.querySelectorAll('#dir-toggle, #dir-toggle-mobile');
+    dirBtns.forEach(btn => {
+        btn.onclick = () => {
+            const currentDir = html.getAttribute('dir');
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            
+            html.setAttribute('dir', newDir);
+            localStorage.setItem('site-direction', newDir);
+            applyDrawerSide(newDir);
+        };
+    });
+
+    // Close mobile drawer on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileDrawer && mobileDrawer.classList.contains('drawer-open')) toggleDrawer();
+        });
+    });
+</script>
+
+</body>
+</html>
+

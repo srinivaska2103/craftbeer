@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon " href="assets/beer.png">
+    <title>Book a Table | Hops & Harvest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // TAILWIND CONFIG: Support for 'class' strategy
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <style>
+        /* Smooth color transitions for the whole page */
+        * { transition: background-color 0.3s ease, border-color 0.3s ease; }
+        
+        /* Glassmorphism focus effect */
+        .glass-input:focus {
+            background: rgba(251, 191, 36, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Direction-based logic for RTL support */
+        [dir="rtl"] .ml-auto { margin-left: 0; margin-right: auto; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen transition-colors duration-500">
+
+    <header class="fixed top-0 w-full px-6 py-4 flex items-center justify-between z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
+        
+        <div class="flex items-center gap-3">
+            <button id="theme-toggle" class="group relative p-3 rounded-full bg-slate-100 dark:bg-slate-800 hover:scale-110 transition-all active:scale-95 shadow-sm">
+                <i id="theme-icon-sun" class="fas fa-sun text-amber-500 hidden dark:block"></i>
+                <i id="theme-icon-moon" class="fas fa-moon text-amber-600 block dark:hidden"></i>
+            </button>
+            <button id="dir-toggle" class="hidden sm:block px-4 py-2.5 bg-slate-900 dark:bg-amber-600 text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:shadow-lg transition-shadow">
+                LTR / RTL
+            </button>
+        </div>
+
+        <div class="flex-shrink-0 absolute left-1/2 -translate-x-1/2">
+            <a href="index.html" class="flex flex-col items-center group">
+                <div class="relative">
+                    <i class="fas fa-beer-mug-empty text-3xl text-amber-600 group-hover:rotate-12 transition-transform"></i>
+                    <span class="absolute -top-1 -right-1 flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+                    </span>
+                </div>
+                <span class="text-[10px] font-black uppercase tracking-tighter mt-1 hidden md:block">Hops & Harvest</span>
+            </a>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-2 px-4 py-2 bg-green-500/10 rounded-full border border-green-500/20">
+            <div class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+            <span class="text-[9px] font-bold uppercase tracking-widest text-green-600 dark:text-green-400">Taps Flowing</span>
+        </div>
+    </header>
+
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto">
+            
+            <div class="text-center mb-16 space-y-4">
+                <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter leading-none">
+                    Claim Your <span class="text-amber-600">Table.</span>
+                </h1>
+                <p class="text-slate-500 dark:text-slate-400 max-w-lg mx-auto font-medium text-lg leading-relaxed">
+                    Reservations are currently open for our main floor and the barrel room.
+                </p>
+            </div>
+
+            <div class="group bg-white dark:bg-slate-900 rounded-[3.5rem] shadow-2xl border border-slate-200 dark:border-slate-800 transition-all duration-500 hover:shadow-amber-600/5">
+                <form id="booking-form" class="p-8 md:p-16 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+                    
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Party Size</label>
+                        <div class="relative">
+                            <i class="fas fa-users absolute left-5 top-1/2 -translate-y-1/2 text-slate-300"></i>
+                            <select class="glass-input w-full pl-12 pr-6 py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-3xl outline-none focus:ring-2 ring-amber-600 transition-all appearance-none cursor-pointer">
+                                <option>Solo Pint (1)</option>
+                                <option selected>The Dynamic Duo (2)</option>
+                                <option>The Crew (4-6)</option>
+                                <option>Private Event (10+)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Select Date</label>
+                        <div class="relative">
+                            <i class="fas fa-calendar-alt absolute left-5 top-1/2 -translate-y-1/2 text-slate-300"></i>
+                            <input type="date" class="glass-input w-full pl-12 pr-6 py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-3xl outline-none focus:ring-2 ring-amber-600 transition-all text-sm">
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 md:col-span-2">
+                        <label class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Available Times</label>
+                        <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+                            <button type="button" class="time-slot py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-amber-600 hover:text-white hover:border-amber-600 transition-all">17:00</button>
+                            <button type="button" class="time-slot py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-amber-600 hover:text-white hover:border-amber-600 transition-all">18:30</button>
+                            <button type="button" class="time-slot py-3 rounded-2xl bg-amber-600 text-white border-amber-600 text-xs font-bold">19:00</button>
+                            <button type="button" class="time-slot py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-amber-600 hover:text-white hover:border-amber-600 transition-all">20:00</button>
+                            <button type="button" class="time-slot py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold opacity-30 cursor-not-allowed">21:30</button>
+                            <button type="button" class="time-slot py-3 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold hover:bg-amber-600 hover:text-white hover:border-amber-600 transition-all">22:00</button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Contact Name</label>
+                        <input type="text" placeholder="e.g. Pradeep Kumar" class="glass-input w-full px-6 py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-3xl outline-none focus:ring-2 ring-amber-600 transition-all">
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400">Email for Confirmation</label>
+                        <input type="email" placeholder="name@email.com" class="glass-input w-full px-6 py-5 bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-3xl outline-none focus:ring-2 ring-amber-600 transition-all">
+                    </div>
+
+                    <div class="md:col-span-2 pt-6">
+                        <button type="submit" class="group relative w-full py-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black rounded-[2rem] shadow-2xl hover:bg-amber-600 dark:hover:bg-amber-600 hover:text-white transition-all transform hover:scale-[1.01] active:scale-95 overflow-hidden">
+                            <span class="relative z-10 uppercase tracking-[0.2em] text-xs">Finalize Reservation</span>
+                            <div class="absolute inset-0 bg-amber-600 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+<script>
+    // --- 1. THEME ENGINE (REFINED) ---
+    const themeBtn = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+
+    const applyTheme = (theme) => {
+        root.classList.toggle('dark', theme === 'dark');
+        localStorage.setItem('hops_theme', theme);
+    };
+
+    const initialTheme = localStorage.getItem('hops_theme') || 'light';
+    applyTheme(initialTheme);
+
+    themeBtn.addEventListener('click', () => {
+        applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+    });
+
+    // --- 2. LOCAL STORAGE FORM PERSISTENCE ---
+    const bookingForm = document.getElementById('booking-form');
+    // Select all inputs we want to remember
+    const inputs = bookingForm.querySelectorAll('input, select');
+
+    // Load data from LocalStorage on page load
+    window.addEventListener('load', () => {
+        const savedData = JSON.parse(localStorage.getItem('draft_booking'));
+        if (savedData) {
+            Object.keys(savedData).forEach(key => {
+                const input = bookingForm.querySelector(`[name="${key}"]`);
+                if (input) input.value = savedData[key];
+            });
+        }
+    });
+
+    // Save data to LocalStorage on every keystroke/change
+    bookingForm.addEventListener('input', () => {
+        const formData = {};
+        inputs.forEach(input => {
+            if (input.name) { // Ensure your HTML inputs have a "name" attribute
+                formData[input.name] = input.value;
+            }
+        });
+        localStorage.setItem('draft_booking', JSON.stringify(formData));
+    });
+
+    // --- 3. DIRECTION TOGGLE ---
+    const dirBtn = document.getElementById('dir-toggle');
+    dirBtn.addEventListener('click', () => {
+        const isRtl = root.getAttribute('dir') === 'rtl';
+        root.setAttribute('dir', isRtl ? 'ltr' : 'rtl');
+        dirBtn.innerText = isRtl ? 'LTR / RTL' : 'RTL / LTR';
+    });
+
+    // --- 4. FORM SUBMISSION ---
+    bookingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        // Visual feedback
+        const btn = e.target.querySelector('button[type="submit"]');
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-spinner animate-spin mr-2"></i> Processing...';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            // Success logic
+            alert('Reservation Request Sent! See you soon.');
+            
+            // CLEAR LOCAL STORAGE on successful booking
+            localStorage.removeItem('draft_booking');
+            bookingForm.reset();
+            
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            window.location.href = 'index.html';
+        }, 2000);
+    });
+</script>
+</body>
+</html>

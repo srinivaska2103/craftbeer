@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon " href="assets/beer.png">
+    <title>404 | Hops & Harvest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { amber: { 600: '#B45309' }}}}}
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300 overflow-hidden">
+
+    <header class="fixed top-0 w-full px-6 py-4 flex items-center justify-between z-50">
+        <div class="flex-1 flex justify-start">
+            <button id="theme-toggle" class="p-3 rounded-full bg-white dark:bg-slate-800 shadow-md hover:scale-110 transition-transform">
+                <i id="theme-icon" class="fas fa-moon text-amber-600"></i>
+            </button>
+        </div>
+
+        <div class="flex-shrink-0">
+            <a href="index.html" class="flex flex-col items-center group">
+                <i class="fas fa-beer-mug-empty text-3xl text-amber-600 group-hover:rotate-12 transition-transform"></i>
+                <span class="text-[10px] font-black uppercase tracking-tighter mt-1">Hops & Harvest</span>
+            </a>
+        </div>
+
+        <div class="flex-1 flex justify-end">
+            <button id="dir-toggle" class="px-4 py-2 bg-slate-900 dark:bg-white text-white dark:text-black rounded-full text-[10px] font-bold uppercase hover:opacity-80 transition-opacity">
+                LTR/RTL
+            </button>
+        </div>
+    </header>
+
+    <main class="min-h-screen flex items-center justify-center p-6 text-center">
+        <div class="max-w-2xl">
+            <div class="relative inline-block mb-8">
+                <span class="text-[10rem] md:text-[15rem] font-black text-slate-200 dark:text-slate-900 leading-none select-none">404</span>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <i class="fas fa-glass-whiskey text-amber-600 text-7xl md:text-9xl animate-bounce"></i>
+                </div>
+            </div>
+
+            <h1 class="text-3xl md:text-5xl font-black uppercase tracking-tighter mb-4">
+                Oops! This Keg is <span class="text-amber-600">Empty.</span>
+            </h1>
+            <p class="text-slate-500 dark:text-slate-400 text-lg mb-10 max-w-md mx-auto">
+                The page you are looking for has been moved, tapped out, or never existed in the first place.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html" class="px-10 py-4 bg-amber-600 text-white font-black rounded-2xl shadow-xl hover:bg-amber-700 transition transform hover:scale-105 active:scale-95">
+                    BACK TO TAPROOM
+                </a>
+                <a href="contact.html" class="px-10 py-4 border-2 border-slate-900 dark:border-white text-slate-900 dark:text-white font-black rounded-2xl hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 transition-all">
+                    REPORT A BUG
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <div class="fixed -bottom-20 -left-20 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl -z-10"></div>
+    <div class="fixed -top-20 -right-20 w-64 h-64 bg-amber-600/10 rounded-full blur-3xl -z-10"></div>
+
+    <script>
+        const html = document.documentElement;
+        const themeIcon = document.getElementById('theme-icon');
+
+        // --- THEME PERSISTENCE ---
+        function applyTheme() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                html.classList.add('dark');
+                if(themeIcon) themeIcon.className = 'fas fa-sun text-amber-600';
+            } else {
+                html.classList.remove('dark');
+                if(themeIcon) themeIcon.className = 'fas fa-moon text-amber-600';
+            }
+        }
+        applyTheme();
+
+        document.getElementById('theme-toggle').onclick = () => {
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeIcon.className = isDark ? 'fas fa-sun text-amber-600' : 'fas fa-moon text-amber-600';
+        };
+
+        // --- DIRECTION PERSISTENCE ---
+        const savedDir = localStorage.getItem('site-direction') || 'ltr';
+        html.setAttribute('dir', savedDir);
+
+        document.getElementById('dir-toggle').onclick = () => {
+            const currentDir = html.getAttribute('dir');
+            const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+            html.setAttribute('dir', newDir);
+            localStorage.setItem('site-direction', newDir);
+        };
+    </script>
+</body>
+</html>
