@@ -70,9 +70,28 @@
         <i id="theme-icon" class="fas fa-moon text-amber-600 text-sm"></i>
     </button>
     
-    <button id="dir-toggle" class="w-10 h-10 rounded-full bg-slate-900 dark:bg-amber-600 text-white flex items-center justify-center hover:ring-2 ring-amber-500 transition shadow-sm text-[8px] font-black uppercase tracking-tighter leading-none">
-        <span>LTR<br>RTL</span>
-    </button>
+     <button id="dir-toggle" class="w-10 h-10 rounded-full bg-slate-900 dark:bg-amber-600 text-white flex items-center justify-center hover:ring-2 ring-amber-500 transition-all active:scale-90 shadow-sm text-[10px] font-black uppercase tracking-widest">
+    <span id="dir-text" class="transition-transform duration-300">LTR</span>
+</button>
+<script>
+    const dirBtn = document.getElementById('dir-toggle');
+const dirText = document.getElementById('dir-text');
+
+dirBtn.onclick = () => {
+    // 1. Explicitly check the current direction (handling empty strings)
+    const currentDir = document.documentElement.dir || 'ltr';
+    const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+
+    // 2. Apply the new direction to the HTML tag
+    document.documentElement.dir = newDir;
+
+    // 3. Update the button text to show the CURRENT active mode
+    dirText.innerText = newDir.toUpperCase();
+
+    // Optional: Log to console to verify it's working
+    console.log("Current Direction:", document.documentElement.dir);
+};
+</script>
 </div>
         
         <a href="regesiter.html" class="px-4 xl:px-6 py-2.5 bg-amber-600 text-white text-[10px] xl:text-xs font-black rounded-full hover:bg-amber-700 transition transform hover:scale-105 shadow-md uppercase tracking-widest whitespace-nowrap">
